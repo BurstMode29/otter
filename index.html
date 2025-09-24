@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Chat UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-800 text-white h-screen overflow-hidden">
+    <div class="relative m-1">
+        <div id="app_head" class="w-full grid place-items-center font-sans">
+            <img src="/assets/image.png" alt="logo" class="h-[50px] w-[50px]" />
+        </div>
+
+        <div id="chat_messages" class="p-2 overflow-y-auto max-h-[calc(100vh-120px)]"></div>
+
+        <div
+            class="fixed bottom-[env(safe-area-inset-bottom,10px)] left-0 w-full flex justify-center items-center gap-1 z-30 p-1">
+            <textarea id="type_area" placeholder="Type here..."
+                class="h-10 w-[70%] text-base p-2 bg-gray-800 border border-gray-600 rounded resize-none outline-none"></textarea>
+            <button id="send_button" type="button"
+                class="h-10 px-4 text-base rounded bg-cadetblue text-white">SEND</button>
+            <button id="close_button" type="button"
+                class="absolute top-2 right-2 text-lg hidden bg-transparent text-gray-400 w-10 h-10 p-0 border-none">&#x2715;</button>
+        </div>
+    </div>
+
+    <script>
+        const type_area = document.getElementById("type_area");
+        const close_button = document.getElementById("close_button");
+        const send_button = document.getElementById("send_button");
+        const chat_messages = document.getElementById("chat_messages");
+
+        let chat_data = [
+            { name: "RandomUser", message: "Hello Rafeeq!" }
+        ];
+
+        const renderChat = () => {
+            chat_messages.innerHTML = "";
+            chat_data.forEach(entry => {
+                const msg = document.createElement("div");
+                msg.className = "mb-2 p-2 rounded max-w-[80%] bg-gray-700";
+                msg.innerHTML = `<strong>${entry.name}:</strong> ${entry.message}`;
+                chat_messages.appendChild(msg);
+            });
+        };
+
+        type_area.addEventListener("focus", () => {
+            document.body.classList.add("typing-mode");
+        });
+
+        close_button.addEventListener("click", () => {
+            type_area.blur();
+            document.body.classList.remove("typing-mode");
+        });
+
+        send_button.addEventListener("click", () => {
+            const text = type_area.value.trim();
+            if (text.length > 0) {
+                chat_data.push({ name: "Rafeeq", message: text });
+                type_area.value = "";
+                document.body.classList.remove("typing-mode");
+                renderChat();
+            }
+        });
+
+        renderChat();
+    </script>
+
+    <style>
+        body.typing-mode textarea {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 100vw;
+            font-size: 18px;
+            z-index: 20;
+            padding: 20px;
+            border-radius: 0;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        body.typing-mode #close_button {
+            display: block;
+        }
+    </style>
+</body>
+
+</html>
